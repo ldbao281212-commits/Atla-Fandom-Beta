@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌪️</text></svg>" />
-  <title>ATLA Fandom Fandom</title>
+  <title>ATLA Fandom</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class' };
@@ -90,7 +90,7 @@
   <aside class="hidden md:flex fixed top-0 left-0 bottom-0 w-60 bg-white dark:bg-zinc-950 border-r border-gray-200 dark:border-zinc-800 flex-col justify-between p-4 z-40">
     <div>
       <a href="#" onclick="showHome(); return false;" class="px-3 py-4 block">
-        <span class="atla-font text-2xl font-extrabold tracking-wide atla-title-grad block">ATLA Fandom</span>
+        <span class="atla-font text-2xl font-extrabold tracking-wide atla-title-grad block">Avatar Fandom</span>
         <span class="text-[10px] uppercase tracking-widest text-gray-400 font-semibold">The Last Airbender Fandom</span>
       </a>
       <nav class="space-y-1 mt-2">
@@ -337,7 +337,7 @@
           <p class="font-bold flex items-center gap-1.5"><span>📌</span> Góc dặn dò nhỏ</p>
           <p class="text-gray-500 dark:text-gray-400 leading-relaxed">• Chọn Hệ nguyên tố của bạn trong mục <b>Chỉnh sửa hồ sơ</b>.</p>
           <p class="text-gray-500 dark:text-gray-400 leading-relaxed">• Ghé <b>Trà Quán Ông Iroh</b> để chat chung & gọi voice với anh em.</p>
-          <p class="text-gray-500 dark:text-gray-400 leading-relaxed">• Thấy lỗi hay muốn xin Tick xanh cứ bấm <b>Góp ý</b> cho Admin nha!</p>
+          <p class="text-gray-500 dark:text-gray-400 leading-relaxed">• Thấy lỗi hay muốn xin gửi đơn cấp Tick xanh cứ bấm vào <b>Cài đặt</b> rồi nộp đơn nha!</p>
         </div>
 
         <p class="text-[11px] text-gray-400 mt-4">© 2026 ATLA Fandom</p>
@@ -749,7 +749,7 @@
       clearTimeout(welcomeNoteTimer);
       welcomeNoteTimer = setTimeout(() => {
         box.classList.add('hidden');
-      }, 3000);
+      }, 9000);
     }
 
     function timeAgo(dateStr) {
@@ -3218,17 +3218,21 @@ function openNationModal() {
     }
 
     function applyLanguage() {
-        try { currentLang = localStorage.getItem('atla_lang') || currentLang || 'vi'; } catch(e) {}
+      try { currentLang = localStorage.getItem('atla_lang') || currentLang || 'vi'; } catch(e) {}
       const setTxt = (sel, vi, en) => {
         const el = document.querySelector(sel);
         if (el) el.textContent = currentLang === 'en' ? en : vi;
+      };
+      const setHtml = (sel, vi, en) => {
+        const el = document.querySelector(sel);
+        if (el) el.innerHTML = currentLang === 'en' ? en : vi;
       };
       const setPh = (sel, vi, en) => {
         const el = document.querySelector(sel);
         if (el) el.placeholder = currentLang === 'en' ? en : vi;
       };
 
-      // Menu trái
+      // 1. Menu trái
       setTxt('#navBtn-explore span', 'Tìm kiếm & Ảnh', 'Search & Photos');
       setTxt('#navBtn-home span', 'Bảng thảo luận', 'Discussion Feed');
       setTxt('aside button[onclick="openChatModal()"] > span > span', 'Trà Quán (Chat)', "Iroh's Tea Shop (Chat)");
@@ -3247,8 +3251,8 @@ function openNationModal() {
       setTxt('#sidebarAuthBtn button span', 'Đăng xuất', 'Log out');
       if (!currentUser) setTxt('#sidebarAuthBtn button', 'Đăng nhập / Đăng ký', 'Log in / Sign up');
 
-      // Trang chủ & Bộ lọc
-      setTxt('#feedTopBox button.flex-1', '🍵 Hôm nay Tứ Tộc bàn chuyện gì? Viết bài ngay...', '🍵 What are the Four Nations talking about? Write a post...');
+      // 2. Trang chủ & Bộ lọc
+      setTxt('#feedTopBox button.flex-1', '🍵 Hôm nay Tứ Tộc bàn chuyện gì? Viết bài ngay...', '🍵 What are the Four Nations talking about today? Write a post...');
       setTxt('#feedTopBox button.bg-sky-500', 'Đăng', 'Post');
       setTxt('#filter-all', 'Tất cả', 'All');
       setTxt('#filter-hot', '🔥 Sôi nổi', '🔥 Hot');
@@ -3261,14 +3265,43 @@ function openNationModal() {
       setTxt('#loadMoreBtn', 'Xem thêm bài thảo luận', 'Load more discussions');
       setPh('#searchInput', 'Tìm chủ đề, @tên thành viên hoặc #hashtag...', 'Search topics, @username or #hashtag...');
 
-      // Thông báo & Modals
+      // 3. Cột phải (Sidebar phải)
+      setTxt('#rightSidebar > div.flex.items-center.justify-between span', 'Thành viên & Đang hoạt động', 'Members & Online');
+      setTxt('#rightSidebar > div.flex.items-center.justify-between button', 'Tìm kiếm', 'Search');
+      setTxt('#rightSidebar .mt-6 p.font-bold', '📌 Góc dặn dò nhỏ', '📌 Quick Notes');
+      setHtml('#rightSidebar .mt-6 p:nth-of-type(2)', '• Chọn Hệ nguyên tố của bạn trong mục <b>Chỉnh sửa hồ sơ</b>.', '• Choose your Bending Nation in <b>Edit Profile</b>.');
+      setHtml('#rightSidebar .mt-6 p:nth-of-type(3)', '• Ghé <b>Trà Quán Ông Iroh</b> để chat chung &amp; gọi voice với anh em.', "• Visit <b>Iroh's Tea Shop</b> to chat &amp; voice call.");
+      setHtml('#rightSidebar .mt-6 p:nth-of-type(4)', '• Thấy lỗi hay muốn xin Tick xanh cứ bấm <b>Góp ý</b> cho Admin nha!', '• Found a bug or want Blue Tick? Click <b>Feedback</b> to Admin!');
+
+      // 4. Trang Bốn Quốc Gia & Hồ sơ
+      setTxt('#nationsSection h1', 'BỐN QUỐC GIA', 'FOUR NATIONS');
+      setTxt('#nationsSection p.uppercase', 'Thủy Tộc • Thổ Quốc • Hỏa Quốc • Phong Tộc', 'Water Tribe • Earth Kingdom • Fire Nation • Air Nomads');
+      setTxt('#nationsSection button[onclick*="openEditProfile"] span', 'Chọn Hệ của bạn ngay', 'Choose Your Nation');
+      setTxt('#nationsSection button[onclick*="selectCommunityChat"] span', 'Vào Trà Quán Ông Iroh', "Enter Iroh's Tea Shop");
+      setTxt('#nationsSection .bg-white p.font-bold', 'Muốn bắt đầu một cuộc tranh luận về ATLA?', 'Want to start an ATLA debate?');
+      setTxt('#nationsSection .bg-white button', 'Đăng bài ngay', 'Post Now');
+      setHtml('#tabPostsBtn', '<i class="fa-solid fa-table-cells"></i> BÀI VIẾT', '<i class="fa-solid fa-table-cells"></i> POSTS');
+      setHtml('#tabSavedBtn', '<i class="fa-regular fa-bookmark"></i> ĐÃ LƯU', '<i class="fa-regular fa-bookmark"></i> SAVED');
+
+      // 5. Thông báo & Các bảng (Modals)
       setTxt('#welcomeNoteBox p.font-bold', 'Chào mừng tới ATLA Fandom!', 'Welcome to ATLA Fandom!');
       setTxt('#welcomeNoteBox p.text-gray-600', 'Động fan The Last Airbender. Chọn Hệ của bạn và chém gió văn minh nha!', 'The Last Airbender fan hub. Choose your Nation and have fun!');
       setTxt('#postModal h3', 'Tạo chủ đề thảo luận', 'Create New Topic');
       setTxt('#sharePostBtn', 'Đăng bài', 'Post');
       setPh('#postCaptionInput', 'Bạn muốn bàn luận chuyện gì? (Có thể tag @tên_bạn hoặc thêm #hashtag)', 'What do you want to discuss? (Tag @username or #hashtag)');
       setTxt('#nationModal h3', 'Chọn Hệ Nguyên Tố của bạn', 'Choose Your Bending Nation');
+      setTxt('#nationModal button[onclick="selectMyNation(\'\')"]', 'Bỏ chọn hệ', 'Remove Nation');
       setTxt('#settingsModal h3', 'Cài đặt & Tick xanh', 'Settings & Verification');
+      setTxt('#notificationsModal h3', 'Thông báo', 'Notifications');
+      setTxt('#likesModal h3', 'Lượt thích & Cảm xúc', 'Likes & Reactions');
+      setTxt('#chatSidebarPane > div > span', 'Trò chuyện', 'Chats');
+      setPh('#chatInput', 'Nhắn tin...', 'Message...');
+      setTxt('#chatInputForm button[type="submit"]', 'Gửi', 'Send');
+      setTxt('#authModal p.text-gray-400', 'Cộng đồng The Last Airbender Việt Nam', 'The Last Airbender Fan Community');
+      setTxt('#forgotPassBtn', 'Quên mật khẩu?', 'Forgot password?');
+      setTxt('#authSubmitBtn', isRegisterMode ? 'Đăng ký' : 'Đăng nhập', isRegisterMode ? 'Sign up' : 'Log in');
+      setTxt('#authSwitchText', isRegisterMode ? 'Đã có tài khoản?' : 'Chưa có tài khoản?', isRegisterMode ? 'Already have an account?' : "Don't have an account?");
+      setTxt('#authSwitchBtn', isRegisterMode ? 'Đăng nhập' : 'Đăng ký', isRegisterMode ? 'Log in' : 'Sign up');
     }
     initApp();
   </script>
