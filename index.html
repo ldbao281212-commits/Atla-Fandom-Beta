@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌪️</text></svg>" />
-  <title>ATLA Vietnam Fandom</title>
+  <title>ATLA Fandom Fandom</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class' };
@@ -61,7 +61,7 @@
     <div class="flex items-start gap-3">
       <span class="text-xl flex-shrink-0">🌪️</span>
       <div class="flex-1 text-xs leading-relaxed">
-        <p class="font-bold text-sm mb-0.5">Chào mừng tới ATLA Vietnam!</p>
+        <p class="font-bold text-sm mb-0.5">Chào mừng tới ATLA Fandom!</p>
         <p class="text-gray-600 dark:text-gray-300">Động fan The Last Airbender Việt Nam. Chọn Hệ của bạn trong Hồ sơ và chém gió văn minh nha!</p>
       </div>
       <button onclick="document.getElementById('welcomeNoteBox').classList.add('hidden')" class="text-gray-400 hover:text-gray-600 text-lg leading-none">&times;</button>
@@ -70,7 +70,7 @@
 
   <!-- HEADER MOBILE -->
   <header class="md:hidden fixed top-0 left-0 right-0 h-14 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-gray-200 dark:border-zinc-800 px-4 flex items-center justify-between z-40">
-    <a href="#" onclick="showHome(); return false;" class="atla-font text-xl font-extrabold tracking-wide atla-title-grad">ATLA VN</a>
+    <a href="#" onclick="showHome(); return false;" class="atla-font text-xl font-extrabold tracking-wide atla-title-grad">ATLA Fandom</a>
     <div class="flex items-center gap-4 text-xl">
       <button onclick="showNationsHub()" class="text-sky-500" title="Bốn Quốc Gia"><i class="fa-solid fa-yin-yang"></i></button>
       <button onclick="openAdminPanel()" id="mobileAdminBtn" class="hidden text-blue-500"><i class="fa-solid fa-shield-halved"></i></button>
@@ -90,15 +90,15 @@
   <aside class="hidden md:flex fixed top-0 left-0 bottom-0 w-60 bg-white dark:bg-zinc-950 border-r border-gray-200 dark:border-zinc-800 flex-col justify-between p-4 z-40">
     <div>
       <a href="#" onclick="showHome(); return false;" class="px-3 py-4 block">
-        <span class="atla-font text-2xl font-extrabold tracking-wide atla-title-grad block">ATLA VN</span>
+        <span class="atla-font text-2xl font-extrabold tracking-wide atla-title-grad block">ATLA Fandom</span>
         <span class="text-[10px] uppercase tracking-widest text-gray-400 font-semibold">The Last Airbender Fandom</span>
       </a>
       <nav class="space-y-1 mt-2">
-        <button onclick="showHome()" id="navBtn-home" class="w-full flex items-center gap-4 px-3 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900 font-semibold text-sm transition">
-          <i class="fa-solid fa-comments text-xl w-6 text-center"></i><span>Bảng thảo luận</span>
-        </button>
         <button onclick="showExplore()" id="navBtn-explore" class="w-full flex items-center gap-4 px-3 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900 text-sm transition">
           <i class="fa-solid fa-magnifying-glass text-xl w-6 text-center"></i><span>Tìm kiếm & Ảnh</span>
+        </button>
+        <button onclick="showHome()" id="navBtn-home" class="w-full flex items-center gap-4 px-3 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900 font-semibold text-sm transition">
+          <i class="fa-solid fa-comments text-xl w-6 text-center"></i><span>Bảng thảo luận</span>
         </button>
         <button onclick="openChatModal()" class="w-full flex items-center justify-between px-3 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900 text-sm transition">
           <span class="flex items-center gap-4"><i class="fa-solid fa-mug-hot text-xl w-6 text-center text-amber-500"></i><span>Trà Quán (Chat)</span></span>
@@ -112,7 +112,10 @@
           <i class="fa-regular fa-square-plus text-xl w-6 text-center"></i><span>Đăng chủ đề mới</span>
         </button>
         <button onclick="openMyProfile()" id="navBtn-profile" class="w-full flex items-center gap-4 px-3 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900 text-sm transition">
-          <i class="fa-regular fa-user text-xl w-6 text-center"></i><span>Hồ sơ & Chọn Hệ</span>
+          <i class="fa-regular fa-user text-xl w-6 text-center"></i><span>Hồ sơ</span>
+        </button>
+        <button onclick="openNationModal()" class="w-full flex items-center gap-4 px-3 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900 text-sm transition">
+          <i class="fa-solid fa-wand-magic-sparkles text-xl w-6 text-center text-sky-500"></i><span>Chọn Hệ</span>
         </button>
         <button onclick="showNationsHub()" id="navBtn-nations" class="w-full flex items-center justify-between px-3 py-3 rounded-lg bg-gradient-to-r from-sky-500/10 via-emerald-500/10 to-orange-500/10 hover:opacity-85 text-sky-600 dark:text-sky-400 font-semibold text-sm transition">
           <span class="flex items-center gap-4"><i class="fa-solid fa-yin-yang text-xl w-6 text-center"></i><span>Bốn Quốc Gia</span></span>
@@ -130,6 +133,9 @@
       </button>
       <button onclick="openSettingsModal()" class="w-full flex items-center gap-4 px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900 text-sm transition">
         <i class="fa-solid fa-gear text-xl w-6 text-center"></i><span>Cài đặt & Tick xanh</span>
+      </button>
+      <button onclick="toggleLanguage()" class="w-full flex items-center gap-4 px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900 text-sm transition">
+        <i class="fa-solid fa-language text-xl w-6 text-center text-sky-500"></i><span id="langBtnLabel">Ngôn ngữ: Tiếng Việt</span>
       </button>
       <button onclick="toggleDarkMode()" class="w-full flex items-center gap-4 px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900 text-sm transition">
         <i id="themeIcon" class="fa-regular fa-moon text-xl w-6 text-center"></i><span>Giao diện Sáng/Tối</span>
@@ -334,7 +340,7 @@
           <p class="text-gray-500 dark:text-gray-400 leading-relaxed">• Thấy lỗi hay muốn xin Tick xanh cứ bấm <b>Góp ý</b> cho Admin nha!</p>
         </div>
 
-        <p class="text-[11px] text-gray-400 mt-4">© 2026 ATLA Vietnam Fandom</p>
+        <p class="text-[11px] text-gray-400 mt-4">© 2026 ATLA Fandom</p>
       </aside>
 
     </div>
@@ -366,7 +372,7 @@
   <div id="authModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('authModal')">
     <div class="bg-white dark:bg-zinc-900 rounded-xl max-w-sm w-full p-6 relative animate-modal">
       <button onclick="closeModal('authModal')" class="absolute top-3 right-4 text-gray-400 text-xl">&times;</button>
-      <h1 class="atla-font text-2xl font-extrabold text-center mb-1 atla-title-grad">ATLA VIETNAM</h1>
+      <h1 class="atla-font text-2xl font-extrabold text-center mb-1 atla-title-grad">ATLA Fandom</h1>
       <p class="text-center text-xs text-gray-400 mb-5">Cộng đồng The Last Airbender Việt Nam</p>
       <form onsubmit="handleAuth(event)" class="space-y-3">
         <input id="usernameInput" type="text" placeholder="Tên người dùng (vd: aang_vn)" 
@@ -420,6 +426,10 @@
       <button onclick="sendFeedback()" class="w-full border dark:border-zinc-800 hover:bg-gray-50 dark:hover:bg-zinc-800 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-2">
         <i class="fa-regular fa-comment-dots text-sky-500"></i><span>Gửi góp ý / Báo lỗi cho Admin</span>
       </button>
+      <div class="border-t dark:border-zinc-800 pt-3 flex items-center justify-between">
+        <span id="settingsLangLabel" class="text-sm font-medium">Ngôn ngữ (VI / EN)</span>
+        <button onclick="toggleLanguage()" id="settingsLangBtn" class="bg-gray-100 dark:bg-zinc-800 px-3 py-1.5 rounded-lg text-xs font-semibold">Tiếng Việt</button>
+      </div>
       <div class="border-t dark:border-zinc-800 pt-3 flex items-center justify-between">
         <span class="text-sm font-medium">Chế độ tối (Dark Mode)</span>
         <button onclick="toggleDarkMode()" class="bg-gray-100 dark:bg-zinc-800 px-3 py-1.5 rounded-lg text-xs font-semibold">Bật / Tắt</button>
@@ -640,6 +650,22 @@
   </div>
 
   <!-- MODAL CHI TIẾT BÀI VIẾT -->
+   <!-- MODAL CHỌN HỆ RIÊNG -->
+  <div id="nationModal" class="hidden fixed inset-0 bg-black/60 z-[65] flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('nationModal')">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl max-w-sm w-full p-5 space-y-3 animate-modal">
+      <div class="flex justify-between items-center border-b dark:border-zinc-800 pb-3">
+        <h3 class="font-bold text-sm"><i class="fa-solid fa-yin-yang mr-2 text-sky-500"></i>Chọn Hệ Nguyên Tố của bạn</h3>
+        <button onclick="closeModal('nationModal')" class="text-xl text-gray-400">&times;</button>
+      </div>
+      <div class="grid grid-cols-1 gap-2">
+        <button onclick="selectMyNation('water')" class="p-3 rounded-xl border border-sky-500/30 bg-sky-500/10 hover:bg-sky-500/20 text-left font-bold text-sm text-sky-600 dark:text-sky-400 transition">🌊 Thủy Tộc (Water Tribe)</button>
+        <button onclick="selectMyNation('earth')" class="p-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-left font-bold text-sm text-emerald-600 dark:text-emerald-400 transition">🪨 Thổ Quốc (Earth Kingdom)</button>
+        <button onclick="selectMyNation('fire')" class="p-3 rounded-xl border border-orange-500/30 bg-orange-500/10 hover:bg-orange-500/20 text-left font-bold text-sm text-orange-600 dark:text-orange-400 transition">🔥 Hỏa Quốc (Fire Nation)</button>
+        <button onclick="selectMyNation('air')" class="p-3 rounded-xl border border-amber-400/40 bg-amber-400/10 hover:bg-amber-400/20 text-left font-bold text-sm text-amber-600 dark:text-amber-300 transition">🌪️ Phong Tộc (Air Nomads)</button>
+        <button onclick="selectMyNation('')" class="p-2.5 rounded-xl border dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800 text-xs text-gray-500 font-semibold transition">Bỏ chọn hệ</button>
+      </div>
+    </div>
+  </div>
   <div id="postDetailModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('postDetailModal')">
     <div id="postDetailContent" class="max-w-lg w-full max-h-[90vh] overflow-y-auto animate-modal"></div>
   </div>
@@ -825,6 +851,7 @@
     }
 
     async function initApp() {
+      applyLanguage();
       showWelcomeNote();
       const { data: { session } } = await sb.auth.getSession();
       currentUser = session?.user || null;
@@ -962,7 +989,7 @@
       renderActiveTab();
       updateNotifBadge();
       updateChatBadge();
-    }
+    }if (typeof applyLanguage === 'function') applyLanguage();
 
     function getMyNotifications() {
       if (!currentUser) return [];
@@ -1131,7 +1158,7 @@
             <button onclick="openProfile('${currentUser.id}')" class="text-xs text-sky-500 font-semibold flex-shrink-0">Xem</button>
           </div>`;
       } else {
-        myBox.innerHTML = `<div class="bg-white dark:bg-zinc-950 border dark:border-zinc-800 rounded-xl p-4 text-center"><p class="text-sm font-semibold mb-2">Tham gia ATLA Vietnam</p><button onclick="openModal('authModal')" class="w-full bg-sky-500 text-white text-xs font-semibold py-2 rounded-lg">Đăng nhập ngay</button></div>`;
+        myBox.innerHTML = `<div class="bg-white dark:bg-zinc-950 border dark:border-zinc-800 rounded-xl p-4 text-center"><p class="text-sm font-semibold mb-2">Tham gia ATLA Fandom</p><button onclick="openModal('authModal')" class="w-full bg-sky-500 text-white text-xs font-semibold py-2 rounded-lg">Đăng nhập ngay</button></div>`;
       }
 
       const others = Object.values(profilesMap)
@@ -3161,6 +3188,88 @@
       if (callState !== 'idle') endCall(true);
     });
 
+function openNationModal() {
+      if (!currentUser) return openModal('authModal');
+      openModal('nationModal');
+    }
+
+    async function selectMyNation(nation) {
+      if (!currentUser) return openModal('authModal');
+      const oldRb = profilesMap[currentUser.id]?.role_badge || '';
+      const keptRoles = oldRb.split('|').filter(x => ['admin', 'dev', 'avatar'].includes(x));
+      if (nation) keptRoles.push(nation);
+      const newRb = keptRoles.join('|');
+      const { error } = await sb.from('profiles').update({ role_badge: newRb }).eq('id', currentUser.id);
+      if (error) return alert('Lỗi: ' + error.message);
+      profilesMap[currentUser.id].role_badge = newRb;
+      closeModal('nationModal');
+      showToast('Đã cập nhật Hệ nguyên tố của bạn!');
+      renderRightSidebar();
+      renderActiveTab();
+    }
+    var currentLang = 'vi';
+    try { currentLang = localStorage.getItem('atla_lang') || 'vi'; } catch(e) {}
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'vi' ? 'en' : 'vi';
+      try { localStorage.setItem('atla_lang', currentLang); } catch(e) {}
+      applyLanguage();
+      showToast(currentLang === 'en' ? 'Switched to English!' : 'Đã chuyển sang Tiếng Việt!');
+    }
+
+    function applyLanguage() {
+        try { currentLang = localStorage.getItem('atla_lang') || currentLang || 'vi'; } catch(e) {}
+      const setTxt = (sel, vi, en) => {
+        const el = document.querySelector(sel);
+        if (el) el.textContent = currentLang === 'en' ? en : vi;
+      };
+      const setPh = (sel, vi, en) => {
+        const el = document.querySelector(sel);
+        if (el) el.placeholder = currentLang === 'en' ? en : vi;
+      };
+
+      // Menu trái
+      setTxt('#navBtn-explore span', 'Tìm kiếm & Ảnh', 'Search & Photos');
+      setTxt('#navBtn-home span', 'Bảng thảo luận', 'Discussion Feed');
+      setTxt('aside button[onclick="openChatModal()"] > span > span', 'Trà Quán (Chat)', "Iroh's Tea Shop (Chat)");
+      setTxt('aside button[onclick="openNotifications()"] > span > span', 'Thông báo', 'Notifications');
+      setTxt('aside button[onclick="openPostModal()"] span', 'Đăng chủ đề mới', 'New Topic');
+      setTxt('#navBtn-profile span', 'Hồ sơ', 'Profile');
+      setTxt('aside button[onclick="openNationModal()"] span', 'Chọn Hệ', 'Choose Nation');
+      setTxt('#navBtn-nations > span > span', 'Bốn Quốc Gia', 'Four Nations');
+      setTxt('#desktopAdminBtn span', 'Quản lý Admin', 'Admin Panel');
+      setTxt('aside button[onclick="sendFeedback()"] span', 'Góp ý / Báo lỗi', 'Feedback / Report');
+      setTxt('aside button[onclick="openSettingsModal()"] span', 'Cài đặt & Tick xanh', 'Settings & Verification');
+      setTxt('aside button[onclick="toggleDarkMode()"] span', 'Giao diện Sáng/Tối', 'Light / Dark Mode');
+      setTxt('#langBtnLabel', 'Ngôn ngữ: Tiếng Việt', 'Language: English');
+      setTxt('#settingsLangLabel', 'Ngôn ngữ (VI / EN)', 'Language (VI / EN)');
+      setTxt('#settingsLangBtn', 'Tiếng Việt', 'English');
+      setTxt('#sidebarAuthBtn button span', 'Đăng xuất', 'Log out');
+      if (!currentUser) setTxt('#sidebarAuthBtn button', 'Đăng nhập / Đăng ký', 'Log in / Sign up');
+
+      // Trang chủ & Bộ lọc
+      setTxt('#feedTopBox button.flex-1', '🍵 Hôm nay Tứ Tộc bàn chuyện gì? Viết bài ngay...', '🍵 What are the Four Nations talking about? Write a post...');
+      setTxt('#feedTopBox button.bg-sky-500', 'Đăng', 'Post');
+      setTxt('#filter-all', 'Tất cả', 'All');
+      setTxt('#filter-hot', '🔥 Sôi nổi', '🔥 Hot');
+      setTxt('#filter-following', 'Đang theo dõi', 'Following');
+      setTxt('#filter-ThaoLuan', '💬 Thảo luận', '💬 Discussion');
+      setTxt('#filter-Fanart', '🎨 Fanart & Meme', '🎨 Fanart & Meme');
+      setTxt('#filter-SoKeo', '⚔️ So kèo', '⚔️ Versus');
+      setTxt('#filter-HoiDap', '❓ Hỏi đáp', '❓ Q&A');
+      setTxt('#filter-TamSu', '🤫 Tâm sự', '🤫 Off-topic');
+      setTxt('#loadMoreBtn', 'Xem thêm bài thảo luận', 'Load more discussions');
+      setPh('#searchInput', 'Tìm chủ đề, @tên thành viên hoặc #hashtag...', 'Search topics, @username or #hashtag...');
+
+      // Thông báo & Modals
+      setTxt('#welcomeNoteBox p.font-bold', 'Chào mừng tới ATLA Fandom!', 'Welcome to ATLA Fandom!');
+      setTxt('#welcomeNoteBox p.text-gray-600', 'Động fan The Last Airbender. Chọn Hệ của bạn và chém gió văn minh nha!', 'The Last Airbender fan hub. Choose your Nation and have fun!');
+      setTxt('#postModal h3', 'Tạo chủ đề thảo luận', 'Create New Topic');
+      setTxt('#sharePostBtn', 'Đăng bài', 'Post');
+      setPh('#postCaptionInput', 'Bạn muốn bàn luận chuyện gì? (Có thể tag @tên_bạn hoặc thêm #hashtag)', 'What do you want to discuss? (Tag @username or #hashtag)');
+      setTxt('#nationModal h3', 'Chọn Hệ Nguyên Tố của bạn', 'Choose Your Bending Nation');
+      setTxt('#settingsModal h3', 'Cài đặt & Tick xanh', 'Settings & Verification');
+    }
     initApp();
   </script>
 </body>
