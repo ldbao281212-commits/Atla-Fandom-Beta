@@ -90,8 +90,8 @@
   <aside class="hidden md:flex fixed top-0 left-0 bottom-0 w-60 bg-white dark:bg-zinc-950 border-r border-gray-200 dark:border-zinc-800 flex-col justify-between p-4 z-40">
     <div>
       <a href="#" onclick="showHome(); return false;" class="px-3 py-4 block">
-        <span class="atla-font text-2xl font-extrabold tracking-wide atla-title-grad block">Avatar Fandom</span>
-        <span class="text-[10px] uppercase tracking-widest text-gray-400 font-semibold">The Last Airbender Fandom</span>
+        <span class="atla-font text-2xl font-extrabold tracking-wide atla-title-grad block"> Avatar Fandom</span>
+        <span class="text-[10px] uppercase tracking-widest text-gray-400 font-semibold">Avatar: Seven Havens</span>
       </a>
       <nav class="space-y-1 mt-2">
         <button onclick="showExplore()" id="navBtn-explore" class="w-full flex items-center gap-4 px-3 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900 text-sm transition">
@@ -488,10 +488,10 @@
           <button type="button" onclick="selectBgStyle('bg-gradient-to-tr from-zinc-900 to-zinc-700 text-white')" class="w-6 h-6 rounded-full bg-gradient-to-tr from-zinc-900 to-zinc-700 border dark:border-zinc-600"></button>
         </div>
         <label class="block border-2 border-dashed border-gray-300 dark:border-zinc-700 rounded-lg p-4 text-center cursor-pointer hover:bg-gray-50 dark:hover:bg-zinc-800/50">
-          <input id="postImageInput" type="file" accept="image/*" multiple class="hidden" onchange="previewMedia(event)" />
+          <input id="postImageInput" type="file" accept="image/*,video/*" multiple class="hidden" onchange="previewMedia(event)" />
           <div id="imagePreviewBox" class="text-gray-400 text-xs">
-            <i class="fa-regular fa-images text-2xl mb-1 block"></i>
-            <span>Thêm Ảnh / Meme / Fanart (Không bắt buộc)</span>
+            <i class="fa-solid fa-photo-film text-2xl mb-1 block"></i>
+            <span>Thêm Ảnh hoặc Video tối đa 20MB (Không bắt buộc)</span>
           </div>
           <div id="multiPreviewContainer" class="hidden grid grid-cols-3 gap-2 max-h-44 overflow-y-auto"></div>
         </label>
@@ -2012,7 +2012,9 @@
       container.classList.remove('hidden');
       container.innerHTML = files.map(f => {
         const url = URL.createObjectURL(f);
-        return `<img src="${url}" class="w-full h-24 object-cover rounded" />`;
+        return f.type.startsWith('video/')
+          ? `<video src="${url}" class="w-full h-24 object-cover rounded" muted></video>`
+          : `<img src="${url}" class="w-full h-24 object-cover rounded" />`;
       }).join('');
     }
 
@@ -2021,7 +2023,10 @@
       let caption = document.getElementById('postCaptionInput').value.trim();
       const topicTag = document.getElementById('postTopicSelect').value;
 
-      if (rawFiles.length === 0 && !caption) return alert('Hãy viết nội dung thảo luận hoặc thêm ảnh!');
+      if (rawFiles.length === 0 && !caption) return alert('Hãy viết nội dung thảo luận hoặc thêm ảnh/video!');
+      if (rawFiles.some(f => f.type.startsWith('video/') && f.size > 20 * 1024 * 1024)) {
+        return alert('Video quá nặng (tối đa 20MB thôi nha)!');
+      }
       if (topicTag && !caption.toLowerCase().includes(topicTag.toLowerCase())) {
         caption = caption ? `${caption}\n${topicTag}` : topicTag;
       }
@@ -2034,16 +2039,16 @@
         const file = await compressImage(rawFile, 1080, 0.82);
         const fileName = `${currentUser.id}/${Date.now()}_${Math.random().toString(36).slice(2,6)}_${file.name.replace(/[^a-zA-Z0-9.]/g, '_')}`;
         const { error } = await sb.storage.from('photos').upload(fileName, file);
-        if (error) { alert('Lỗi tải ảnh: ' + error.message); btn.textContent = 'Đăng bài'; btn.disabled = false; return; }
+        if (error) { alert('Lỗi tải file: ' + error.message); btn.textContent = 'Đăng bài'; btn.disabled = false; return; }
         const publicUrl = sb.storage.from('photos').getPublicUrl(fileName).data.publicUrl;
-        mediaList.push({ url: publicUrl, type: 'image' });
+        mediaList.push({ url: publicUrl, type: file.type.startsWith('video/') ? 'video' : 'image' });
       }
 
       const username = profilesMap[currentUser.id]?.username || currentUser.email.split('@')[0];
       if (mediaList.length === 0) {
         await sb.from('posts').insert({ user_id: currentUser.id, username, image_url: null, media_type: 'text', media_urls: [], caption, bg_style: selectedBgStyle });
       } else {
-        await sb.from('posts').insert({ user_id: currentUser.id, username, image_url: mediaList[0].url, media_type: 'image', media_urls: mediaList, caption, bg_style: '' });
+        await sb.from('posts').insert({ user_id: currentUser.id, username, image_url: mediaList[0].url, media_type: mediaList[0].type, media_urls: mediaList, caption, bg_style: '' });
       }
       closePostModal();
       await refreshAllData();
